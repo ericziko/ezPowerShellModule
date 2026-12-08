@@ -31,3 +31,6 @@ venv/
 
 # Local AI agent settings
 .claude/settings.local.json
+
+# Build/test output
+out/
