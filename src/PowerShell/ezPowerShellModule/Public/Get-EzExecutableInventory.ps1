@@ -139,7 +139,10 @@ function Get-EzExecutableInventory {
     $writer = $null
     try {
         # ---- Phase 1: find files ---------------------------------------------
-        $stats = @{}
+        $stats = @{
+            Directories             = 0
+            InaccessibleDirectories = [System.Collections.Generic.List[string]]::new()
+        }
         $seen = [System.Collections.Generic.HashSet[string]]::new($comparer)
         $files = [System.Collections.Generic.List[System.IO.FileInfo]]::new()
         foreach ($file in (Get-EzExecutableFile -Path $roots -Extension $extensions -ExcludePath $excludes -Stats $stats)) {
