@@ -1,0 +1,74 @@
+==== commit 5031b72ac27fc0420039e3efcca5e6a3db89cf56
+Author: Eric Ziko
+Date: 2026-12-08 01:18:54 -0800
+
+Scaffold PowerShell 7 module with Pester tests, analyzer and CI
+
+- ezPowerShellModule manifest + loader (Public/ exported, Private/ internal)
+- Get-EzPlatformInfo example function; Get-EzOSPlatform and
+  Assert-EzWindowsPlatform helpers for mockable platform checks and
+  consistent Windows-only errors
+- Pester tests: manifest/export/help conventions plus per-function tests
+- build.ps1 (Analyze/Test/All) with PSScriptAnalyzer gate, NUnit results
+  and JaCoCo coverage to out/
+- GitHub Actions matrix on ubuntu, windows and macos
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+==== commit d28c90e93bf9b33e798de20c49b69202b88f83a6
+Author: Eric Ziko
+Date: 2026-12-08 01:23:42 -0800
+
+Added -> spec - PowerShell - Function to find all duplicate `.exe` files on windows PC.md
+
+==== commit d3c7175fd00b9b4d5af5ff8a678c8260cf8e4d40
+Author: Eric Ziko
+Date: 2026-12-08 01:35:56 -0800
+
+Add Get-EzExecutableInventory: restartable exe inventory with SHA-256 duplicates
+
+Implements docs/specs/spec - PowerShell - Function to find all duplicate
+`.exe` files on windows PC.md, refined with the owner's answers:
+- hash every matching file (full inventory), DuplicateSet/CopiesInSet columns
+- append-only hash cache in LocalAppData: interrupted runs resume and repeat
+  runs reuse unchanged files (path + size + last-write time); compacted
+  after each completed run
+- columns: FullPath, FileName, SHA256, size, last write time, version info,
+  hard-link FileId/LinkCount/IsHardLink
+- C:\Windows excluded by default (-IncludeWindows), -ExcludePath prunes
+- two-phase progress (scan, then hash by bytes with ETA)
+- non-admin friendly: unreadable folders counted and skipped, unreadable
+  files reported in an Error column; reparse points skipped
+
+Also raises the minimum PowerShell version to 7.4 (.NET 8 APIs).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+==== commit eec86c6d4b7a8a72f288caba39052062807a7f90
+Author: Eric Ziko
+Date: 2026-12-08 01:37:16 -0800
+
+Initialize inventory scan stats before walking folders
+
+The Windows-only tests mock the folder walker, which then never populated
+the stats hashtable and tripped strict mode. The caller now owns the
+defaults.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+==== commit 78ec350790e2a978b06559ecb6d5764e0c9d1853
+Author: Eric Ziko
+Date: 2026-12-08 01:39:29 -0800
+
+Bump CI actions to checkout@v5 and upload-artifact@v5
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+==== commit 15ccbce30545637dafd1d4283a2c421457fcd602
+Author: Eric Ziko
+Date: 2026-12-08 01:42:01 -0800
+
+Bump upload-artifact to v7 (Node 24 runtime)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
