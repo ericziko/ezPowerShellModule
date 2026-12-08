@@ -5,11 +5,14 @@
     Author               = 'Eric Ziko'
     Copyright            = '(c) Eric Ziko. All rights reserved.'
     Description          = 'Miscellaneous PowerShell utility functions. Mostly cross-platform (Windows, macOS, Linux); some functions are Windows-only.'
-    PowerShellVersion    = '7.0'
+    # 7.4 (.NET 8) is the oldest supported PowerShell 7 release; SHA256.HashData
+    # and Convert.ToHexString need .NET 5+.
+    PowerShellVersion    = '7.4'
     CompatiblePSEditions = @('Core')
 
     # Keep in sync with the files in Public/. A test enforces this.
     FunctionsToExport    = @(
+        'Get-EzExecutableInventory'
         'Get-EzPlatformInfo'
     )
     CmdletsToExport      = @()
