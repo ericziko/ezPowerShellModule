@@ -34,3 +34,6 @@ venv/
 
 # Build/test output
 out/
+
+# NTM session runtime state (pids, locks, logs)
+.ntm/
